@@ -1,3 +1,4 @@
+import { resendAdapter } from '@payloadcms/email-resend'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
@@ -44,6 +45,14 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db,
+  // Sin RESEND_API_KEY los correos no se envían; solo se anotan en la consola.
+  email: process.env.RESEND_API_KEY
+    ? resendAdapter({
+        apiKey: process.env.RESEND_API_KEY,
+        defaultFromAddress: process.env.CORREO_REMITENTE || 'onboarding@resend.dev',
+        defaultFromName: 'Sitio del Dr. Alan',
+      })
+    : undefined,
   sharp,
   plugins: [
     // El disco de Vercel no persiste: las imágenes se guardan en Vercel Blob.

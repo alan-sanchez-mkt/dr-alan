@@ -1,5 +1,6 @@
 'use server'
 
+import { avisarNuevaCita } from '@/lib/avisos'
 import { getClient } from '@/lib/data'
 
 export type EstadoForm = { ok: boolean; mensaje: string }
@@ -21,7 +22,7 @@ export async function solicitarCita(_prev: EstadoForm, fd: FormData): Promise<Es
 
   try {
     const payload = await getClient()
-    await payload.create({
+    const cita = await payload.create({
       collection: 'citas',
       overrideAccess: true,
       data: {
@@ -33,6 +34,7 @@ export async function solicitarCita(_prev: EstadoForm, fd: FormData): Promise<Es
         mensaje: texto('mensaje') || undefined,
       },
     })
+    await avisarNuevaCita(payload, cita)
     return { ok: true, mensaje: 'Recibimos tu solicitud. Te contactaremos para confirmar día y hora.' }
   } catch {
     return { ok: false, mensaje: 'No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.' }

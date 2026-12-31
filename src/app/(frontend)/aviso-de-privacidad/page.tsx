@@ -56,6 +56,8 @@ export default async function AvisoPrivacidadPage() {
         No vendemos ni compartimos tus datos con terceros, salvo en los casos que la ley permite, como
         el requerimiento de una autoridad competente. Si nos escribes por WhatsApp o consultas el mapa
         de Google, esos proveedores tratan información conforme a sus propias políticas de privacidad.
+        Para operar este sitio y avisarnos de tu solicitud usamos proveedores de alojamiento y de
+        correo, que tratan los datos por cuenta nuestra.
       </p>
 
       <h2>Derechos ARCO y revocación del consentimiento</h2>
