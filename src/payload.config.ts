@@ -52,6 +52,8 @@ export default buildConfig({
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN,
       clientUploads: true,
+      // Mismas columnas con o sin token, para que las migraciones no cambien.
+      alwaysInsertFields: true,
     }),
   ],
 })
