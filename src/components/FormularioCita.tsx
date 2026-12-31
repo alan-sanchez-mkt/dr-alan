@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react'
 import { solicitarCita, type EstadoForm } from '@/app/(frontend)/actions'
+import { SelectorFecha } from './SelectorFecha'
 
 const inicial: EstadoForm = { ok: false, mensaje: '' }
 
@@ -41,7 +42,7 @@ export function FormularioCita({ motivos }: { motivos: string[] }) {
       </div>
       <div className="campo">
         <label htmlFor="fecha">Fecha preferida</label>
-        <input id="fecha" name="fecha" type="date" />
+        <SelectorFecha id="fecha" name="fecha" etiqueta="Fecha preferida" />
       </div>
       <div className="campo">
         <label htmlFor="mensaje">Mensaje (opcional)</label>
