@@ -5,6 +5,7 @@ import React from 'react'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteNav } from '@/components/SiteNav'
 import { getAjustes } from '@/lib/data'
+import { urlSitio } from '@/lib/sitio'
 import './styles.css'
 
 const cormorant = Cormorant_Garamond({
@@ -26,6 +27,9 @@ const jost = Jost({
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(urlSitio),
+  openGraph: { type: 'website', locale: 'es_MX', siteName: 'Dr. Alan Sánchez Gámez' },
+  twitter: { card: 'summary_large_image' },
   title: {
     default: 'Dr. Alan Sánchez Gámez — Uroginecología y cirugía de piso pélvico',
     template: '%s · Dr. Alan Sánchez Gámez',
