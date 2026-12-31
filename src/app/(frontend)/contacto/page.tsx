@@ -73,7 +73,9 @@ export default async function ContactoPage() {
             Escribir por WhatsApp
           </Boton>
         </div>
-        <FormularioCita motivos={servicios.map((s) => s.titulo)} />
+        {/* La página es dinámica: la hora corresponde a esta visita. */}
+        {/* eslint-disable-next-line react-hooks/purity */}
+        <FormularioCita motivos={servicios.map((s) => s.titulo)} inicio={Date.now()} />
       </section>
 
       <section className="mapa" aria-label="Ubicación del consultorio">

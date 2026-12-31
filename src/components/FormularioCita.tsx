@@ -1,20 +1,31 @@
 'use client'
 
-import { useActionState } from 'react'
+import { startTransition, useActionState, useEffect, useRef, type FormEvent } from 'react'
 import { solicitarCita, type EstadoForm } from '@/app/(frontend)/actions'
 import { SelectorFecha } from './SelectorFecha'
 
 const inicial: EstadoForm = { ok: false, mensaje: '' }
 
-export function FormularioCita({ motivos }: { motivos: string[] }) {
+export function FormularioCita({ motivos, inicio }: { motivos: string[]; inicio: number }) {
   const [estado, accion, enviando] = useActionState(solicitarCita, inicial)
+  const formulario = useRef<HTMLFormElement>(null)
+
+  // React vacía el formulario tras cada `action`; así los datos se conservan si hay un error.
+  const alEnviar = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const datos = new FormData(e.currentTarget)
+    startTransition(() => accion(datos))
+  }
+  useEffect(() => {
+    if (estado.ok) formulario.current?.reset()
+  }, [estado])
 
   return (
-    <form className="form" action={accion} noValidate>
+    <form className="form" ref={formulario} action={accion} onSubmit={alEnviar} noValidate>
       <h2>Solicitar cita</h2>
       <div className="campo">
         <label htmlFor="nombre">Nombre completo</label>
-        <input id="nombre" name="nombre" placeholder="Escribe tu nombre" autoComplete="name" required />
+        <input id="nombre" name="nombre" maxLength={80} placeholder="Escribe tu nombre" autoComplete="name" required />
       </div>
       <div className="form__fila">
         <div className="campo">
@@ -46,9 +57,10 @@ export function FormularioCita({ motivos }: { motivos: string[] }) {
       </div>
       <div className="campo">
         <label htmlFor="mensaje">Mensaje (opcional)</label>
-        <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente qué te gustaría consultar" />
+        <textarea id="mensaje" name="mensaje" maxLength={1000} placeholder="Cuéntanos brevemente qué te gustaría consultar" />
       </div>
-      {/* Honeypot anti-spam */}
+      {/* Anti-spam: hora en que se sirvió la página y campo trampa */}
+      <input type="hidden" name="inicio" value={inicio} />
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden style={{ display: 'none' }} />
       <label className="check">
         <input type="checkbox" name="privacidad" />{' '}
