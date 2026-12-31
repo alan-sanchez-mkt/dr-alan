@@ -22,6 +22,9 @@ const jost = Jost({
   display: 'swap',
 })
 
+// El pie de página lee la base de datos: se genera en cada visita.
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: {
     default: 'Dr. Alan Sánchez Gámez — Uroginecología y cirugía de piso pélvico',
